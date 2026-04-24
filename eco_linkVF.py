@@ -358,10 +358,10 @@ def monitorar_residuos(planilha_url, limite_volume=50, limite_dias=7):
 def criar_solicitacao_coleta(restaurante, tipo_residuo, volume, latitude, longitude):
     try:
         # Abrir a planilha de solicitações de coleta
-        sheet_solicitacoes = client.open("Solicitações de Coleta").sheet1  # Substitua pelo nome correto da planilha
+        sheet_solicitacoes = client.open("Solicitações de Coleta").sheet1
 
         # Dados a serem adicionados
-        data_solicitacao = pd.Timestamp.now().strftime("%Y-%m-%d")  # Data atual no formato AAAA-MM-DD
+        data_solicitacao = pd.Timestamp.now().strftime("%Y-%m-%d")
         status = "Pendente"  # Status inicial da solicitação
 
         # Adicionar uma nova linha na planilha
@@ -382,7 +382,7 @@ def solicitar_coleta_manual(planilha_url_residuos, nome_restaurante, latitude_re
     try:
         # Acessar as planilhas
         planilha_residuos = client.open_by_url(planilha_url_residuos).sheet1
-        solicitacoes = client.open("Solicitações de Coleta").sheet1  # Planilha de Solicitações
+        solicitacoes = client.open("Solicitações de Coleta").sheet1
 
         # Obter dados de resíduos do restaurante
         dados_residuos = pd.DataFrame(planilha_residuos.get_all_records())
@@ -407,8 +407,8 @@ def solicitar_coleta_manual(planilha_url_residuos, nome_restaurante, latitude_re
             return
 
         # Registrar as solicitações na planilha de coleta
-        data_atual = datetime.now().strftime('%Y-%m-%d %H:%M:%S')  # Data e hora atuais
-        status_coleta = "Pendente"  # Status inicial
+        data_atual = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        status_coleta = "Pendente"
 
         for _, res in residuos_escolhidos.iterrows():
             # Converter valores numéricos para tipos padrão do Python
@@ -553,7 +553,6 @@ def aceitar_solicitacao(nome_planilha_solicitacoes, planilha_dados_fazendas, ema
                 solicitacoes.update_cell(index_escolhido + 2, dados_solicitacoes.columns.get_loc("Data Agendada") + 1, str(data_agendada))
                 solicitacoes.update_cell(index_escolhido + 2, dados_solicitacoes.columns.get_loc("Status") + 1, "Agendado")
                 # Adicionar à planilha da fazenda
-                # Adicionando dados corretamente alinhados
                 nova_linha = [
                     str(coleta["Restaurante"]), str(data_agendada),
                     str(coleta["Tipo de Resíduo"]), float(coleta["Volume (kg)"]), "Agendado",
